@@ -1,0 +1,11 @@
+{
+  "id": "invoice-review-example",
+  "name": "Invoice discrepancy review",
+  "category": "business",
+  "description": "Compare an invoice against its purchase order. Send discrepancies to a human reviewer.",
+  "author": "itsneel",
+  "version": 1,
+  "schema": "1.0",
+  "modelCalls": 0,
+  "setup": "Choose a review group with a reviewer. Use matching totals to skip the review."
+}

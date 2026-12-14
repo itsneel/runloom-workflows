@@ -43,7 +43,10 @@ def entry(path):
     check(meta["schema"] == root["schema_version"] == "1.0", path)
     check(all(meta[k] == root[k] for k in ("id", "name", "description", "version")), path)
     check(meta["author"] and isinstance(meta["modelCalls"], int), path)
-    return dict(meta, path=f"{category}/{slug}", sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+    sample = folder / "sample-input.json"
+    check(sample.stat().st_size <= 256 * 1024 and isinstance(json.loads(sample.read_text()), dict), sample)
+    return dict(meta, path=f"{category}/{slug}", sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                inputSha256=hashlib.sha256(sample.read_bytes()).hexdigest())
 
 
 files = sorted(ROOT.glob("*/*/workflow.json"))

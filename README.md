@@ -19,6 +19,7 @@ AI tests send text to your configured model provider and may incur charges. Use 
 
 | Guide and preview | Purpose | Release |
 |---|---|---|
+| [Callback and review](advanced/callback-review-demo/) | Combine a model summary, callback, pause, signal and approval. | [JSON](advanced/callback-review-demo/workflow.json) |
 | [Parallel child workflows](advanced/parallel-children/) | Run two instances of one pinned greeting workflow and join their replies. | [JSON](advanced/parallel-children/workflow.json) |
 | [Content drafting and review](ai/content-review/) | Prepare a short announcement and collect editorial approval before use. | [JSON](ai/content-review/workflow.json) |
 | [Document summary](ai/document-summary/) | Condense a document into a brief and key points. | [JSON](ai/document-summary/workflow.json) |
@@ -30,13 +31,15 @@ AI tests send text to your configured model provider and may incur charges. Use 
 | [Generator and evaluator](ai-patterns/generator-evaluator/) | Check a generated answer against its original source with a second model call. | [JSON](ai-patterns/generator-evaluator/workflow.json) |
 | [Human review of an AI reply](ai-patterns/human-review/) | Draft a response to a customer and record an explicit human decision. | [JSON](ai-patterns/human-review/workflow.json) |
 | [Parallel text analysis](ai-patterns/parallel-analysis/) | Combine an independent summary and sentiment assessment of the same feedback. | [JSON](ai-patterns/parallel-analysis/workflow.json) |
+| [Greeting example](basics/greeting-example/) | Return a local greeting with a name from the input. | [JSON](basics/greeting-example/workflow.json) |
 | [Employee onboarding checklist](business/employee-onboarding/) | Prepare IT and mentoring tasks in parallel after manager approval. | [JSON](business/employee-onboarding/workflow.json) |
+| [Invoice discrepancy review](business/invoice-review-example/) | Route mismatched totals to a review group. | [JSON](business/invoice-review-example/workflow.json) |
 | [Two-stage expense approval](business/expense-approval/) | Collect manager and finance decisions in order. A rejection ends the request. | [JSON](business/expense-approval/workflow.json) |
 | [Deployment approval](devops/deployment-approval/) | Record a release decision against a specific build and environment. | [JSON](devops/deployment-approval/workflow.json) |
 | [Webhook and asynchronous callback](integrations/webhook-callback/) | Accept a job ID and wait up to one hour for its external result. | [JSON](integrations/webhook-callback/workflow.json) |
 
 ## Build on these examples
 
-The [catalogue](catalog.json) includes the author, category, setup notes, model step count and SHA-256 digest of each release. To suggest another example, follow the [contribution guide](CONTRIBUTING.md). The import tests use simulated model responses and run without a provider key.
+The [catalogue](catalog.json) includes the author, category, setup notes, model step count and SHA-256 digests of each release and its sample input. To suggest another example, follow the [contribution guide](CONTRIBUTING.md). The import tests use simulated model responses and run without a provider key.
 
 Released under the [Apache License 2.0](LICENSE). The greeting child adapts [Runloom’s parallel greeting](https://github.com/itsneel/runloom/blob/3718f0b96de7cd21095f7d362415632862fbb3ac/examples/parallel-greeting.json) with a new name, identifier and published version.

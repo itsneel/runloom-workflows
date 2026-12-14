@@ -1,0 +1,11 @@
+{
+  "id": "greeting-example",
+  "name": "Greeting example",
+  "category": "basics",
+  "description": "Save the draft, then test it with your name to see a greeting.",
+  "author": "itsneel",
+  "version": 1,
+  "schema": "1.0",
+  "modelCalls": 0,
+  "setup": "Use a name to test a local greeting. No provider required."
+}

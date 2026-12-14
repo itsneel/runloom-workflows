@@ -95,17 +95,20 @@ func TestLibraryImports(t *testing.T) {
 			var input map[string]any
 			libraryJSON(t, filepath.Join(filepath.Dir(path), "sample-input.json"), &input)
 			require.NoError(t, definition.ValidateInput(d.InputSchema, input))
-			var expected map[string]any
+			var expected any
 			libraryJSON(t, filepath.Join(filepath.Dir(path), "expected-output.json"), &expected)
 			suite := testsuite.WorkflowTestSuite{}
 			env := suite.NewTestWorkflowEnvironment()
 			env.RegisterWorkflow(engine.RunloomWorkflow)
+			env.RegisterActivityWithOptions(activities.Compose, activity.RegisterOptions{Name: "runloom.compose"})
 			env.RegisterActivityWithOptions(activities.Echo, activity.RegisterOptions{Name: "runloom.echo"})
 			env.RegisterActivityWithOptions(func(context.Context, model.RunInput) error { return nil }, activity.RegisterOptions{Name: "runloom.internal.record_run"})
 			env.RegisterActivityWithOptions(func(_ context.Context, p map[string]any) (map[string]any, error) {
 				content := "Sample reply"
 				data := map[string]any{}
 				switch p["_runloom_step_id"] {
+				case "ai-summary":
+					content = "Access requested for Avery in Engineering."
 				case "triage":
 					data["label"] = "outage"
 				case "briefing":
@@ -146,9 +149,35 @@ func TestLibraryImports(t *testing.T) {
 				return map[string]any{"content": content, "data": data, "hitl_required": false, "hitl_reason": ""}, nil
 			}, activity.RegisterOptions{Name: "runloom.llm"})
 			for i, step := range d.Steps {
-				if step.Type == "approval" {
+				if step.Type == "approval" && step.ReviewGroup != "" {
+					var lease string
+					for offset, op := range []string{"claim", "approve"} {
+						env.RegisterDelayedCallback(func() {
+							cmd := model.ReviewCommand{TaskID: step.ID + ":1", Actor: "reviewer", Group: step.ReviewGroup, Operation: op}
+							if op == "approve" {
+								cmd.Lease = lease
+								cmd.Values = map[string]any{"amount": float64(100), "category": "Incorrect charge", "explanation": "Corrected to purchase order total."}
+							}
+							env.UpdateWorkflow("review-task", op, &testsuite.TestUpdateCallback{
+								OnReject: func(err error) { t.Error(err) }, OnComplete: func(value any, err error) {
+									require.NoError(t, err)
+									result := value.(model.ReviewResult)
+									require.True(t, result.Applied, "%+v", result)
+									lease = result.ClaimUntil
+								}}, cmd)
+						}, time.Duration(i+1+offset)*time.Minute)
+					}
+				} else if step.Type == "approval" {
 					env.RegisterDelayedCallback(func() {
 						env.SignalWorkflow("approval", model.ApprovalDecision{StepID: step.ID, Approved: true, Actor: "reviewer"})
+					}, time.Duration(i+1)*time.Minute)
+				}
+				if step.Type == "pause" {
+					env.RegisterDelayedCallback(func() { env.SignalWorkflow("resume", model.WorkflowEvent{StepID: step.ID, Actor: "operator"}) }, time.Duration(i+1)*time.Minute)
+				}
+				if step.Type == "signal" {
+					env.RegisterDelayedCallback(func() {
+						env.SignalWorkflow("signal", model.WorkflowEvent{SignalName: step.SignalName, Payload: map[string]any{"count": 3}})
 					}, time.Duration(i+1)*time.Minute)
 				}
 				if step.Type == "callback" {

@@ -95,7 +95,7 @@ func TestLibraryImports(t *testing.T) {
 			var input map[string]any
 			libraryJSON(t, filepath.Join(filepath.Dir(path), "sample-input.json"), &input)
 			require.NoError(t, definition.ValidateInput(d.InputSchema, input))
-			var expected map[string]any
+			var expected any
 			libraryJSON(t, filepath.Join(filepath.Dir(path), "expected-output.json"), &expected)
 			suite := testsuite.WorkflowTestSuite{}
 			env := suite.NewTestWorkflowEnvironment()

@@ -1,0 +1,41 @@
+{
+  "format": "runloom.workflow-release/v1",
+  "source_team": "runloom-examples",
+  "root": {
+    "schema_version": "1.0",
+    "id": "greeting-example",
+    "name": "Greeting example",
+    "description": "Save the draft, then test it with your name to see a greeting.",
+    "version": 1,
+    "trigger": {
+      "type": "manual"
+    },
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "steps": [
+      {
+        "id": "greeting",
+        "name": "Say hello",
+        "type": "activity",
+        "activity": "runloom.echo",
+        "with": {
+          "message": "Hello, ${input.name}!"
+        }
+      }
+    ],
+    "output": "${steps.greeting.output.message}",
+    "kind": "main"
+  },
+  "children": {},
+  "requirements": []
+}

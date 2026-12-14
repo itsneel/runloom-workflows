@@ -31,6 +31,7 @@ AI tests send text to your configured model provider and may incur charges. Use 
 | [Generator and evaluator](ai-patterns/generator-evaluator/) | Check a generated answer against its original source with a second model call. | [JSON](ai-patterns/generator-evaluator/workflow.json) |
 | [Human review of an AI reply](ai-patterns/human-review/) | Draft a response to a customer and record an explicit human decision. | [JSON](ai-patterns/human-review/workflow.json) |
 | [Parallel text analysis](ai-patterns/parallel-analysis/) | Combine an independent summary and sentiment assessment of the same feedback. | [JSON](ai-patterns/parallel-analysis/workflow.json) |
+| [Greeting example](basics/greeting-example/) | Return a local greeting with a name from the input. | [JSON](basics/greeting-example/workflow.json) |
 | [Employee onboarding checklist](business/employee-onboarding/) | Prepare IT and mentoring tasks in parallel after manager approval. | [JSON](business/employee-onboarding/workflow.json) |
 | [Invoice discrepancy review](business/invoice-review-example/) | Route mismatched totals to a review group. | [JSON](business/invoice-review-example/workflow.json) |
 | [Two-stage expense approval](business/expense-approval/) | Collect manager and finance decisions in order. A rejection ends the request. | [JSON](business/expense-approval/workflow.json) |

@@ -168,6 +168,20 @@
     "inputSha256": "bca13c9402053fd4268f4113d0ad2d5f08efff69c4307f4ff5fcd4923db7e6ab"
   },
   {
+    "id": "greeting-example",
+    "name": "Greeting example",
+    "category": "basics",
+    "description": "Save the draft, then test it with your name to see a greeting.",
+    "author": "itsneel",
+    "version": 1,
+    "schema": "1.0",
+    "modelCalls": 0,
+    "setup": "Use a name to test a local greeting. No provider required.",
+    "path": "basics/greeting-example",
+    "sha256": "66ecf652fd3feeeaf0115d1c4143122927100e47da9a86108a5290ab9b6bbdc9",
+    "inputSha256": "b5c12c3d3508c74516f24f8685b1b5382864e38b71cf45815422b3d7cd4c4fe5"
+  },
+  {
     "id": "employee-onboarding",
     "name": "Employee onboarding checklist",
     "category": "business",

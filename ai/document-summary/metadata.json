@@ -1,0 +1,11 @@
+{
+  "id": "document-summary",
+  "name": "Document summary",
+  "category": "ai",
+  "description": "Condense a document into a brief and key points.",
+  "author": "itsneel",
+  "version": 1,
+  "schema": "1.0",
+  "modelCalls": 1,
+  "setup": "Check the result against the source before using it."
+}

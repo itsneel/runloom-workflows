@@ -1,0 +1,11 @@
+{
+  "id": "support-routing",
+  "name": "Support ticket routing",
+  "category": "ai",
+  "description": "Route outages to incident triage and other requests to the service desk. Uncertain results go to review.",
+  "author": "itsneel",
+  "version": 1,
+  "schema": "1.0",
+  "modelCalls": 1,
+  "setup": "The result names a queue. No ticket is created."
+}

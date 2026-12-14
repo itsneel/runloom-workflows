@@ -1,0 +1,11 @@
+{
+  "id": "expense-approval",
+  "name": "Two-stage expense approval",
+  "category": "business",
+  "description": "Collect manager and finance decisions in order. A rejection ends the request.",
+  "author": "itsneel",
+  "version": 1,
+  "schema": "1.0",
+  "modelCalls": 0,
+  "setup": "Approve both steps. Retry with a rejection to see the blocking stage. Each gate expires after 24 hours. No payment is made."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "parallel-analysis",
+  "name": "Parallel text analysis",
+  "category": "ai-patterns",
+  "description": "Combine an independent summary and sentiment assessment of the same feedback.",
+  "author": "itsneel",
+  "version": 1,
+  "schema": "1.0",
+  "modelCalls": 2,
+  "setup": ""
+}

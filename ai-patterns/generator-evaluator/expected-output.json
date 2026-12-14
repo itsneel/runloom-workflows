@@ -1,0 +1,8 @@
+{
+  "answer": "Return within 14 days with a receipt.",
+  "evaluation": {
+    "label": "supported",
+    "reason": "Matches the policy."
+  },
+  "review": false
+}

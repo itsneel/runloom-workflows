@@ -1,0 +1,11 @@
+{
+  "id": "employee-onboarding",
+  "name": "Employee onboarding checklist",
+  "category": "business",
+  "description": "Prepare IT and mentoring tasks in parallel after manager approval.",
+  "author": "itsneel",
+  "version": 1,
+  "schema": "1.0",
+  "modelCalls": 0,
+  "setup": "Approve within 24 hours to generate both tasks. The example creates no accounts."
+}

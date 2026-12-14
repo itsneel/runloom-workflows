@@ -1,0 +1,24 @@
+name: Validate workflow library
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/catalog.py --check
+      - uses: actions/checkout@v4
+        with:
+          repository: itsneel/runloom
+          ref: 3718f0b96de7cd21095f7d362415632862fbb3ac
+          path: runtime
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: runtime/server/workflows/go.mod
+          cache-dependency-path: runtime/server/workflows/go.sum
+      - run: bash scripts/test.sh runtime

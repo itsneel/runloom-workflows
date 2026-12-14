@@ -1,0 +1,11 @@
+{
+  "id": "generator-evaluator",
+  "name": "Generator and evaluator",
+  "category": "ai-patterns",
+  "description": "Check a generated answer against its original source with a second model call.",
+  "author": "itsneel",
+  "version": 1,
+  "schema": "1.0",
+  "modelCalls": 2,
+  "setup": ""
+}

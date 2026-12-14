@@ -1,0 +1,11 @@
+{
+  "id": "human-review",
+  "name": "Human review of an AI reply",
+  "category": "ai-patterns",
+  "description": "Draft a response to a customer and record an explicit human decision.",
+  "author": "itsneel",
+  "version": 1,
+  "schema": "1.0",
+  "modelCalls": 1,
+  "setup": "Inspect the model output and approve the review to reproduce the example. Rejection or a 24-hour timeout returns approved=false. This workflow only records the decision."
+}

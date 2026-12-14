@@ -1,0 +1,9 @@
+{
+  "result": {
+    "invoice_id": "NV-204",
+    "total": 142.5,
+    "currency": "USD"
+  },
+  "review_requested": false,
+  "approved": true
+}

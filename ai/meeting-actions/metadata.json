@@ -1,0 +1,11 @@
+{
+  "id": "meeting-actions",
+  "name": "Meeting action items",
+  "category": "ai",
+  "description": "Identify action owners and deadlines in meeting notes.",
+  "author": "itsneel",
+  "version": 1,
+  "schema": "1.0",
+  "modelCalls": 1,
+  "setup": "Check the result against the source before using it."
+}

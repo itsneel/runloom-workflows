@@ -1,0 +1,11 @@
+{
+  "id": "parallel-children",
+  "name": "Parallel child workflows",
+  "category": "advanced",
+  "description": "Run two instances of one pinned greeting workflow and join their replies.",
+  "author": "itsneel",
+  "version": 1,
+  "schema": "1.0",
+  "modelCalls": 0,
+  "setup": "Both greetings wait five seconds in parallel."
+}

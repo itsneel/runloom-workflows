@@ -1,0 +1,11 @@
+{
+  "id": "deployment-approval",
+  "name": "Deployment approval",
+  "category": "devops",
+  "description": "Record a release decision against a specific build and environment.",
+  "author": "itsneel",
+  "version": 1,
+  "schema": "1.0",
+  "modelCalls": 0,
+  "setup": "Approve within 24 hours for the sample result. Rejection or timeout returns false. No deployment runs."
+}

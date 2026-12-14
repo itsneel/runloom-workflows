@@ -1,0 +1,11 @@
+{
+  "id": "order-extraction",
+  "name": "Structured order extraction",
+  "category": "ai",
+  "description": "Turn a purchase request into typed order fields.",
+  "author": "itsneel",
+  "version": 1,
+  "schema": "1.0",
+  "modelCalls": 1,
+  "setup": "Check the result against the source before using it."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "email-classification",
+  "name": "Email classification",
+  "category": "ai",
+  "description": "Categorize a message and explain the label.",
+  "author": "itsneel",
+  "version": 1,
+  "schema": "1.0",
+  "modelCalls": 1,
+  "setup": "Check the result against the source before using it."
+}

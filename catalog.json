@@ -1,5 +1,19 @@
 [
   {
+    "id": "callback-review-demo",
+    "name": "Callback and review",
+    "category": "advanced",
+    "description": "Prepare a request, wait for an external callback, pause for review, then ask for approval.",
+    "author": "itsneel",
+    "version": 1,
+    "schema": "1.0",
+    "modelCalls": 1,
+    "setup": "Configure a model, send the callback, resume the pause, signal documents.ready and approve the request.",
+    "path": "advanced/callback-review-demo",
+    "sha256": "3cc55e1b986424696fd960fefc9ba04cf6f4dc180fff3cfafb514672fc333d21",
+    "inputSha256": "02daa68f337460163681f2f2e93a19c96c1ab97fbdb54071c38f6b94672ab3d0"
+  },
+  {
     "id": "parallel-children",
     "name": "Parallel child workflows",
     "category": "advanced",
@@ -10,7 +24,8 @@
     "modelCalls": 0,
     "setup": "Both greetings wait five seconds in parallel.",
     "path": "advanced/parallel-children",
-    "sha256": "03d8a32984305cce9d74f629c59d59d2135990503bbe3c4d11bbdb4118862587"
+    "sha256": "03d8a32984305cce9d74f629c59d59d2135990503bbe3c4d11bbdb4118862587",
+    "inputSha256": "10eb2fcec93f5a728f578b2d10dc9283bf9b17166d1b1bd112994ba3b06b7f2c"
   },
   {
     "id": "content-review",
@@ -23,7 +38,8 @@
     "modelCalls": 1,
     "setup": "Inspect the model output and approve the review to reproduce the example. Rejection or a 24-hour timeout returns approved=false. This workflow only records the decision.",
     "path": "ai/content-review",
-    "sha256": "cc7783e1b7669b12f0d4c482effd36358bc10fd4c4ae075f5d3019e508ec7a7b"
+    "sha256": "cc7783e1b7669b12f0d4c482effd36358bc10fd4c4ae075f5d3019e508ec7a7b",
+    "inputSha256": "96809b1826a8934b86ea774fcbad9305f1e878c93f74ca209b382130d739a0d6"
   },
   {
     "id": "document-summary",
@@ -36,7 +52,8 @@
     "modelCalls": 1,
     "setup": "Check the result against the source before using it.",
     "path": "ai/document-summary",
-    "sha256": "96330ce1a6b4aab81335ef5f967125d48ea044fafd94fef7d0cde14f9329f4fe"
+    "sha256": "96330ce1a6b4aab81335ef5f967125d48ea044fafd94fef7d0cde14f9329f4fe",
+    "inputSha256": "579e347d2f41737066703486e4c4cd7f18efa011b4d14feefd51b86ed45bbe26"
   },
   {
     "id": "email-classification",
@@ -49,7 +66,8 @@
     "modelCalls": 1,
     "setup": "Check the result against the source before using it.",
     "path": "ai/email-classification",
-    "sha256": "cad7f4e162792ff2f5744fc754683322152dd467baa64f9913d0fb49004f34ef"
+    "sha256": "cad7f4e162792ff2f5744fc754683322152dd467baa64f9913d0fb49004f34ef",
+    "inputSha256": "8e5dd9fa8107a9bd9dc60c424ae513e1afde2b3403d923fa6429896df07d7de3"
   },
   {
     "id": "invoice-review",
@@ -62,7 +80,8 @@
     "modelCalls": 1,
     "setup": "Inspect the model output and approve the review to reproduce the example. Rejection or a 24-hour timeout returns approved=false. This workflow only records the decision.",
     "path": "ai/invoice-review",
-    "sha256": "92cedbeb75bd8f0cc00a03c274115e9b092dc8c3f671d8033d577e7b4ee1f214"
+    "sha256": "92cedbeb75bd8f0cc00a03c274115e9b092dc8c3f671d8033d577e7b4ee1f214",
+    "inputSha256": "7229c0ed94621a0a2bfd18d4098713bb63b53482c047f018000d94cca4418bd4"
   },
   {
     "id": "meeting-actions",
@@ -75,7 +94,8 @@
     "modelCalls": 1,
     "setup": "Check the result against the source before using it.",
     "path": "ai/meeting-actions",
-    "sha256": "92f49e0f662744540651a05da8a8190a84009d4066127554085cecc989bdf1b5"
+    "sha256": "92f49e0f662744540651a05da8a8190a84009d4066127554085cecc989bdf1b5",
+    "inputSha256": "ac0e7dcf09276bd71d6e1a6afad6070ba888f6871e69d898bb2bc7e7da4f8918"
   },
   {
     "id": "order-extraction",
@@ -88,7 +108,8 @@
     "modelCalls": 1,
     "setup": "Check the result against the source before using it.",
     "path": "ai/order-extraction",
-    "sha256": "f2a8830cb9d9dfee9acbb295210e0d27deb1e0019b1aee79d9551830ea58874a"
+    "sha256": "f2a8830cb9d9dfee9acbb295210e0d27deb1e0019b1aee79d9551830ea58874a",
+    "inputSha256": "451a5614ef45df5389c9689f229dccae797e6dc9487ee725dc9ddf23b18fb070"
   },
   {
     "id": "support-routing",
@@ -101,7 +122,8 @@
     "modelCalls": 1,
     "setup": "The result names a queue. No ticket is created.",
     "path": "ai/support-routing",
-    "sha256": "81f31dfa05f500906e77774e166b8e7af0d206e7ada4045f08b66a58c7b271b7"
+    "sha256": "81f31dfa05f500906e77774e166b8e7af0d206e7ada4045f08b66a58c7b271b7",
+    "inputSha256": "0572e44eb42720914b034da753b3bba7ff83fcbf6bd8a7816b9a7cfaaf809c45"
   },
   {
     "id": "generator-evaluator",
@@ -114,7 +136,8 @@
     "modelCalls": 2,
     "setup": "",
     "path": "ai-patterns/generator-evaluator",
-    "sha256": "b00c2b64d012e11e67439af5f87dcf48dda0d6d469cb809e63f32a4d3ee35d0d"
+    "sha256": "b00c2b64d012e11e67439af5f87dcf48dda0d6d469cb809e63f32a4d3ee35d0d",
+    "inputSha256": "954b127675ec8154e0b22c840bcaac8e67b2689b2663e8b06b995d10338c0a0b"
   },
   {
     "id": "human-review",
@@ -127,7 +150,8 @@
     "modelCalls": 1,
     "setup": "Inspect the model output and approve the review to reproduce the example. Rejection or a 24-hour timeout returns approved=false. This workflow only records the decision.",
     "path": "ai-patterns/human-review",
-    "sha256": "c1b2f9797e4f4e5fe827bb6100b6546e975f2bfdfe2862c074eab7cc13274437"
+    "sha256": "c1b2f9797e4f4e5fe827bb6100b6546e975f2bfdfe2862c074eab7cc13274437",
+    "inputSha256": "dc02c2477a728ed34f4b37ddaf97aa1b15b9c7b073552b1f61e6ba3a0cd3ed78"
   },
   {
     "id": "parallel-analysis",
@@ -140,7 +164,8 @@
     "modelCalls": 2,
     "setup": "",
     "path": "ai-patterns/parallel-analysis",
-    "sha256": "e0a3cf7e8bda541fa61173c341efbaee6dee629f1e99fee7b6152568d4b3767a"
+    "sha256": "e0a3cf7e8bda541fa61173c341efbaee6dee629f1e99fee7b6152568d4b3767a",
+    "inputSha256": "bca13c9402053fd4268f4113d0ad2d5f08efff69c4307f4ff5fcd4923db7e6ab"
   },
   {
     "id": "employee-onboarding",
@@ -153,7 +178,8 @@
     "modelCalls": 0,
     "setup": "Approve within 24 hours to generate both tasks. The example creates no accounts.",
     "path": "business/employee-onboarding",
-    "sha256": "fd509b23dcbb1530c118642a5b4d441a80514bdcef6fa53409430bb197995415"
+    "sha256": "fd509b23dcbb1530c118642a5b4d441a80514bdcef6fa53409430bb197995415",
+    "inputSha256": "bae951a2939c2e2c782efd3c44cc80da435c5fc6dffe9335ff6ec8820d201f1e"
   },
   {
     "id": "expense-approval",
@@ -166,7 +192,22 @@
     "modelCalls": 0,
     "setup": "Approve both steps. Retry with a rejection to see the blocking stage. Each gate expires after 24 hours. No payment is made.",
     "path": "business/expense-approval",
-    "sha256": "2b1b92c28ef726dc0e9f503eb97df1df655af51dc203c0d49c5827efdb7651fc"
+    "sha256": "2b1b92c28ef726dc0e9f503eb97df1df655af51dc203c0d49c5827efdb7651fc",
+    "inputSha256": "bd42824fe71435960bbd3cf6ef3244cacc9cb6c6efad9e3098765d50f2d61c89"
+  },
+  {
+    "id": "invoice-review-example",
+    "name": "Invoice discrepancy review",
+    "category": "business",
+    "description": "Compare an invoice against its purchase order. Send discrepancies to a human reviewer.",
+    "author": "itsneel",
+    "version": 1,
+    "schema": "1.0",
+    "modelCalls": 0,
+    "setup": "Choose a review group with a reviewer. Use matching totals to skip the review.",
+    "path": "business/invoice-review-example",
+    "sha256": "eb3576c0ccbec17483f58eb4a18ecf6c61d41da09ad590cce8fbbc61154abb43",
+    "inputSha256": "328ec6f99e6696131c039999505732fd0c52b9fbfc447e32a7d1aced11667d38"
   },
   {
     "id": "deployment-approval",
@@ -179,7 +220,8 @@
     "modelCalls": 0,
     "setup": "Approve within 24 hours for the sample result. Rejection or timeout returns false. No deployment runs.",
     "path": "devops/deployment-approval",
-    "sha256": "91db3f2f50763e864b68406d46c8c6736ac893f7d08f6b3a291c80c1f8ae9da7"
+    "sha256": "91db3f2f50763e864b68406d46c8c6736ac893f7d08f6b3a291c80c1f8ae9da7",
+    "inputSha256": "7027ee426759434cb2bc39059bc9e5e344102f2b1b4c49b54da4b1fcf8d632ce"
   },
   {
     "id": "webhook-callback",
@@ -192,6 +234,7 @@
     "modelCalls": 0,
     "setup": "While waiting, deliver a callback to this run at step `result` with key `job.ready` and payload `{\"status\":\"ready\"}`. A timeout fails the run. The published trigger uses POST on the configured webhook path.",
     "path": "integrations/webhook-callback",
-    "sha256": "ab39b4f12811116e8826779fbce874262f4498171c19aee8f1760404bcee6594"
+    "sha256": "ab39b4f12811116e8826779fbce874262f4498171c19aee8f1760404bcee6594",
+    "inputSha256": "394945fc20e03862d2974578b11d97430be66db66660e28e39daa57c7c96abdd"
   }
 ]

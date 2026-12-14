@@ -9,3 +9,11 @@
 ## Compatibility
 
 The initial examples use workflow schema 1.0 and release format v1. Validation checks schema, sample input, pinned children, Studio preview and apply, then runs the workflow in the Temporal Go SDK test environment with synthetic signals and simulated model responses. This verifies the sample path. A live model may produce a different answer. Check your installation’s model capabilities before running a test.
+
+## Pull request review
+
+Open a pull request against `master`. The [code owner](.github/CODEOWNERS) reviews every path, including the catalogue and GitHub Actions configuration. Keep your branch up to date and wait for the **import** check to pass. New commits dismiss stale approvals. Address feedback and request a fresh review after pushing changes.
+
+The [branch rules](.github/rulesets/owner-review.json) cover `master` and `release`. They require one code owner approval and the GitHub Actions import check, restrict force pushes and deletion, and allow an explicit bypass for the repository owner, @itsneel. Use squash or rebase to merge. GitHub deletes merged head branches when eligible.
+
+Follow the [code of conduct](CODE_OF_CONDUCT.md). Report sensitive issues through the [security policy](SECURITY.md).

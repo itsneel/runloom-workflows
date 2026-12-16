@@ -2,7 +2,7 @@
 
 [![Apache License 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Validate workflow library](https://github.com/itsneel/runloom-workflows/actions/workflows/validate.yml/badge.svg?branch=master)](https://github.com/itsneel/runloom-workflows/actions/workflows/validate.yml)
 
-Download a workflow, import it into Runloom Studio and try it with the included sample data. Each folder contains a versioned release, a canvas preview, setup instructions and example input and output.
+Download a workflow, import it into [Runloom Studio](https://github.com/itsneel/runloom) and try it with the included sample data. Each folder contains a versioned release, a canvas preview, setup instructions and example input and output.
 
 **Start without an AI provider** with [Deployment approval](devops/deployment-approval/). For a first AI workflow, try [Document summary](ai/document-summary/).
 

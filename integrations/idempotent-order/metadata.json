@@ -1,0 +1,11 @@
+{
+  "id": "idempotent-order",
+  "name": "Idempotent order submission",
+  "description": "Retry a single order POST with the same Idempotency-Key after a lost response.",
+  "version": 1,
+  "category": "integrations",
+  "author": "itsneel",
+  "schema": "1.0",
+  "modelCalls": 0,
+  "setup": "Replace the placeholder URL with an HTTPS sandbox that deduplicates orders by Idempotency-Key. A test sends a real POST and can create a sandbox order."
+}

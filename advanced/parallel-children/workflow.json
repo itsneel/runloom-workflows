@@ -5,9 +5,9 @@
     "schema_version": "1.0",
     "kind": "main",
     "id": "parallel-children",
-    "version": 1,
+    "version": 2,
     "name": "Parallel child workflows",
-    "description": "Run two instances of one pinned greeting workflow and join their replies.",
+    "description": "Compare two child executions with their parent and shared root workflow ID.",
     "trigger": {
       "type": "manual"
     },
@@ -42,7 +42,7 @@
                 "type": "subworkflow",
                 "name": "Greet customer",
                 "definition_id": "greeting-worker",
-                "version": 1,
+                "version": 2,
                 "with": {
                   "name": "${input.customer}"
                 }
@@ -57,7 +57,7 @@
                 "type": "subworkflow",
                 "name": "Greet reviewer",
                 "definition_id": "greeting-worker",
-                "version": 1,
+                "version": 2,
                 "with": {
                   "name": "${input.reviewer}"
                 }
@@ -69,15 +69,24 @@
     ],
     "output": {
       "customer": "${steps.call-customer.output.message}",
-      "reviewer": "${steps.call-reviewer.output.message}"
+      "reviewer": "${steps.call-reviewer.output.message}",
+      "execution": {
+        "workflow_id": "${run.workflow_id}",
+        "run_id": "${run.run_id}",
+        "root_workflow_id": "${run.root_workflow_id}"
+      },
+      "child_executions": {
+        "customer": "${steps.call-customer.output.execution}",
+        "reviewer": "${steps.call-reviewer.output.execution}"
+      }
     }
   },
   "children": {
-    "greeting-worker@1": {
+    "greeting-worker@2": {
       "schema_version": "1.0",
       "kind": "child",
       "id": "greeting-worker",
-      "version": 1,
+      "version": 2,
       "name": "Greeting worker",
       "description": "Wait five seconds, then return a greeting. Uses no external services.",
       "trigger": {
@@ -112,7 +121,14 @@
           }
         }
       ],
-      "output": "${steps.greeting.output}"
+      "output": {
+        "message": "${steps.greeting.output.message}",
+        "execution": {
+          "workflow_id": "${run.workflow_id}",
+          "run_id": "${run.run_id}",
+          "root_workflow_id": "${run.root_workflow_id}"
+        }
+      }
     }
   },
   "requirements": []

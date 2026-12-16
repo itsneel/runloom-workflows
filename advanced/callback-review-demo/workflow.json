@@ -5,8 +5,8 @@
     "schema_version": "1.0",
     "id": "callback-review-demo",
     "name": "Callback and review",
-    "description": "Prepare a request, wait for an external callback, pause for review, then ask for approval.",
-    "version": 1,
+    "description": "Trace a request through a callback, pause, signal and approval using its execution IDs.",
+    "version": 2,
     "trigger": {
       "type": "webhook",
       "path": "ai-review-request",
@@ -95,7 +95,12 @@
       "approved": "${steps.manager-approval.output.approved}",
       "callback": "${steps.provisioning-callback.output.payload}",
       "summary": "${steps.ai-summary.output.content}",
-      "documents": "${steps.documents-signal.output.payload}"
+      "documents": "${steps.documents-signal.output.payload}",
+      "execution": {
+        "workflow_id": "${run.workflow_id}",
+        "run_id": "${run.run_id}",
+        "root_workflow_id": "${run.root_workflow_id}"
+      }
     },
     "kind": "main"
   },

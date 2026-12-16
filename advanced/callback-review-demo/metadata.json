@@ -2,9 +2,9 @@
   "id": "callback-review-demo",
   "name": "Callback and review",
   "category": "advanced",
-  "description": "Prepare a request, wait for an external callback, pause for review, then ask for approval.",
+  "description": "Trace a request through a callback, pause, signal and approval using its execution IDs.",
   "author": "itsneel",
-  "version": 1,
+  "version": 2,
   "schema": "1.0",
   "modelCalls": 1,
   "setup": "Configure a model, send the callback, resume the pause, signal documents.ready and approve the request."

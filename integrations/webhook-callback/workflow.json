@@ -5,9 +5,9 @@
     "schema_version": "1.0",
     "kind": "main",
     "id": "webhook-callback",
-    "version": 1,
+    "version": 2,
     "name": "Webhook and asynchronous callback",
-    "description": "Accept a job ID and wait up to one hour for its external result.",
+    "description": "Match a callback to the job and workflow execution that received it.",
     "trigger": {
       "type": "webhook",
       "method": "POST",
@@ -31,14 +31,19 @@
         "name": "Wait for result",
         "type": "callback",
         "callback_key": "job.ready",
-        "prompt": "Await result for ${input.job}",
+        "prompt": "Await result for ${input.job} (execution ${run.run_id})",
         "timeout_seconds": 3600,
         "on_timeout": "fail"
       }
     ],
     "output": {
       "job": "${input.job}",
-      "result": "${steps.result.output.payload}"
+      "result": "${steps.result.output.payload}",
+      "execution": {
+        "workflow_id": "${run.workflow_id}",
+        "run_id": "${run.run_id}",
+        "root_workflow_id": "${run.root_workflow_id}"
+      }
     }
   },
   "children": {},

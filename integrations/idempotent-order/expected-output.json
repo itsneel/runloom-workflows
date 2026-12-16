@@ -1,0 +1,6 @@
+{
+  "order_id": "order-42",
+  "status_code": 201,
+  "run_id": "78b8fc21-78e9-4bf9-aeb5-1fac2a20531a",
+  "idempotency_key": "create-order-78b8fc21-78e9-4bf9-aeb5-1fac2a20531a"
+}

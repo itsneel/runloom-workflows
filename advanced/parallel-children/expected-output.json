@@ -1,4 +1,21 @@
 {
   "customer": "Hello, Mira!",
-  "reviewer": "Hello, Dev!"
+  "reviewer": "Hello, Dev!",
+  "execution": {
+    "workflow_id": "sample-parallel-children",
+    "run_id": "0df45b67-f4b7-4fe6-b648-18507bb12c03",
+    "root_workflow_id": "sample-parallel-children"
+  },
+  "child_executions": {
+    "customer": {
+      "workflow_id": "sample-child-customer",
+      "run_id": "3b7b81ef-c138-4b90-9a4d-08418c0a5d10",
+      "root_workflow_id": "sample-parallel-children"
+    },
+    "reviewer": {
+      "workflow_id": "sample-child-reviewer",
+      "run_id": "3b7b81ef-c138-4b90-9a4d-08418c0a5d11",
+      "root_workflow_id": "sample-parallel-children"
+    }
+  }
 }

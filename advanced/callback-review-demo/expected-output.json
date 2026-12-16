@@ -6,5 +6,10 @@
   "summary": "Access requested for Avery in Engineering.",
   "documents": {
     "count": 3
+  },
+  "execution": {
+    "workflow_id": "sample-callback-review-demo",
+    "run_id": "0df45b67-f4b7-4fe6-b648-18507bb12c02",
+    "root_workflow_id": "sample-callback-review-demo"
   }
 }

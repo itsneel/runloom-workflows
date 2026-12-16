@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"sync"
 	"testing"
 	"time"
 
@@ -16,7 +17,9 @@ import (
 	"github.com/santhosh-tekuri/jsonschema/v6"
 	"github.com/stretchr/testify/require"
 	"go.temporal.io/sdk/activity"
+	"go.temporal.io/sdk/converter"
 	"go.temporal.io/sdk/testsuite"
+	"go.temporal.io/sdk/workflow"
 )
 
 func libraryJSON(t *testing.T, path string, dest any) {
@@ -24,6 +27,38 @@ func libraryJSON(t *testing.T, path string, dest any) {
 	raw, err := os.ReadFile(path)
 	require.NoError(t, err)
 	require.NoError(t, json.Unmarshal(raw, dest))
+}
+
+// The sandbox records the order but loses its first reply. A repeated key
+// must recover that order without creating a second one.
+type orderSandbox struct {
+	mu       sync.Mutex
+	requests []model.HTTPRequest
+	orders   map[string]string
+}
+
+func (s *orderSandbox) submit(_ context.Context, in model.HTTPActivityInput) (map[string]any, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	r := in.Request
+	s.requests = append(s.requests, r)
+	key := r.Headers["Idempotency-Key"]
+	if _, exists := s.orders[key]; !exists {
+		s.orders[key] = fmt.Sprintf("order-%d", 42+len(s.orders))
+		return nil, fmt.Errorf("simulated lost response after order creation")
+	}
+	return map[string]any{"status_code": 201, "body": map[string]any{"order_id": s.orders[key]}}, nil
+}
+
+// Check the illustrative IDs before substituting the actual execution IDs.
+func bindExecution(t *testing.T, sample any, id workflow.Execution, rootID string) {
+	t.Helper()
+	fields, ok := sample.(map[string]any)
+	require.True(t, ok)
+	require.NotEmpty(t, fields["workflow_id"])
+	require.NotEmpty(t, fields["run_id"])
+	require.NotEmpty(t, fields["root_workflow_id"])
+	fields["workflow_id"], fields["run_id"], fields["root_workflow_id"] = id.ID, id.RunID, rootID
 }
 
 func TestLibraryImports(t *testing.T) {
@@ -100,6 +135,19 @@ func TestLibraryImports(t *testing.T) {
 			suite := testsuite.WorkflowTestSuite{}
 			env := suite.NewTestWorkflowEnvironment()
 			env.RegisterWorkflow(engine.RunloomWorkflow)
+			var rootExecution workflow.Execution
+			run := func(ctx workflow.Context, in model.RunInput) (model.RunResult, error) {
+				rootExecution = workflow.GetInfo(ctx).WorkflowExecution
+				return engine.RunloomWorkflow(ctx, in)
+			}
+			children := map[string]workflow.Execution{}
+			env.SetOnChildWorkflowStartedListener(func(info *workflow.Info, _ workflow.Context, args converter.EncodedValues) {
+				var in model.RunInput
+				require.NoError(t, args.Get(&in))
+				children[fmt.Sprint(in.Input["name"])] = info.WorkflowExecution
+			})
+			sandbox := &orderSandbox{orders: map[string]string{}}
+			env.RegisterActivityWithOptions(sandbox.submit, activity.RegisterOptions{Name: "runloom.internal.http"})
 			env.RegisterActivityWithOptions(activities.Compose, activity.RegisterOptions{Name: "runloom.compose"})
 			env.RegisterActivityWithOptions(activities.Echo, activity.RegisterOptions{Name: "runloom.echo"})
 			env.RegisterActivityWithOptions(func(context.Context, model.RunInput) error { return nil }, activity.RegisterOptions{Name: "runloom.internal.record_run"})
@@ -182,14 +230,54 @@ func TestLibraryImports(t *testing.T) {
 				}
 				if step.Type == "callback" {
 					env.RegisterDelayedCallback(func() {
+						if release.Root.ID == "webhook-callback" {
+							status, err := env.QueryWorkflow("status")
+							require.NoError(t, err)
+							var state model.RunState
+							require.NoError(t, status.Get(&state))
+							require.NotNil(t, state.WaitingCallback)
+							require.Contains(t, state.WaitingCallback.Prompt, rootExecution.RunID)
+							require.Contains(t, state.WaitingCallback.Prompt, input["job"])
+						}
 						env.SignalWorkflow("callback", model.WorkflowEvent{StepID: step.ID, Payload: map[string]any{"status": "ready"}})
 					}, time.Minute)
 				}
 			}
-			env.ExecuteWorkflow(engine.RunloomWorkflow, model.RunInput{TeamID: "examples", Definition: d, Definitions: deps, Input: input})
+			env.ExecuteWorkflow(run, model.RunInput{TeamID: "examples", Definition: d, Definitions: deps, Input: input})
 			require.NoError(t, env.GetWorkflowError())
 			var result model.RunResult
 			require.NoError(t, env.GetWorkflowResult(&result))
+			require.NotEmpty(t, rootExecution.RunID)
+			switch release.Root.ID {
+			case "webhook-callback", "callback-review-demo", "parallel-children":
+				want := expected.(map[string]any)
+				bindExecution(t, want["execution"], rootExecution, rootExecution.ID)
+				if release.Root.ID == "parallel-children" {
+					require.Len(t, children, 2)
+					seen := map[string]bool{rootExecution.RunID: true}
+					for _, role := range []string{"customer", "reviewer"} {
+						child, ok := children[input[role].(string)]
+						require.True(t, ok)
+						require.NotEmpty(t, child.RunID)
+						require.False(t, seen[child.RunID])
+						seen[child.RunID] = true
+						bindExecution(t, want["child_executions"].(map[string]any)[role], child, rootExecution.ID)
+					}
+				}
+			case "idempotent-order":
+				key := "create-order-" + rootExecution.RunID
+				require.Len(t, sandbox.requests, 2)
+				require.Len(t, sandbox.orders, 1)
+				for _, request := range sandbox.requests {
+					require.Equal(t, "POST", request.Method)
+					require.Equal(t, "https://orders.example.invalid/v1/orders", request.URL)
+					require.Equal(t, key, request.Headers["Idempotency-Key"])
+					require.Equal(t, input, request.Body)
+				}
+				want := expected.(map[string]any)
+				require.Equal(t, "create-order-"+want["run_id"].(string), want["idempotency_key"])
+				want["run_id"], want["idempotency_key"] = rootExecution.RunID, key
+			}
 			require.Equal(t, expected, result.Output)
 		})
 	}

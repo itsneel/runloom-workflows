@@ -1,0 +1,66 @@
+{
+  "format": "runloom.workflow-release/v1",
+  "source_team": "runloom-examples",
+  "root": {
+    "schema_version": "1.0",
+    "kind": "main",
+    "id": "idempotent-order",
+    "version": 1,
+    "name": "Idempotent order submission",
+    "description": "Retry a single order POST with the same Idempotency-Key after a lost response.",
+    "trigger": {
+      "type": "manual"
+    },
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "sku",
+        "quantity"
+      ],
+      "additionalProperties": false
+    },
+    "steps": [
+      {
+        "id": "create-order",
+        "name": "Create order",
+        "type": "http",
+        "http": {
+          "url": "https://orders.example.invalid/v1/orders",
+          "method": "POST",
+          "headers": {
+            "Idempotency-Key": "create-order-${run.run_id}"
+          },
+          "body": {
+            "sku": "${input.sku}",
+            "quantity": "${input.quantity}"
+          }
+        },
+        "timeout_seconds": 15,
+        "retry": {
+          "maximum_attempts": 3,
+          "initial_interval_seconds": 1,
+          "backoff_coefficient": 2,
+          "maximum_interval_seconds": 5
+        }
+      }
+    ],
+    "output": {
+      "order_id": "${steps.create-order.output.body.order_id}",
+      "status_code": "${steps.create-order.output.status_code}",
+      "run_id": "${run.run_id}",
+      "idempotency_key": "create-order-${run.run_id}"
+    }
+  },
+  "children": {},
+  "requirements": []
+}
